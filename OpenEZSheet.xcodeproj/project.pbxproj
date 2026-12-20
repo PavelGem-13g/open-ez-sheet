@@ -1,0 +1,1169 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B792B49BF5F4CC92E375016 /* WatchReaderContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2DEDDD046B112DBB924D4A9 /* WatchReaderContent.swift */; };
+		1BB91BE0687A7CF5F3B1B395 /* EZSheetCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A5A909CA36006FBE9CC9D15 /* EZSheetCore */; };
+		23B11F5FD648AF639CFC4F15 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF6DBDF7672D96533EA21E3B /* PrivacyInfo.xcprivacy */; };
+		2CD47476653FA70801E6A622 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4BDA0381387CCAB8EDE7D6CE /* Localizable.strings */; };
+		366467EEEF64607BAF2259C9 /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D59EB8A0006CD235C5CF9B /* WatchViews.swift */; };
+		42E45C057A4F0C5CD12D1E01 /* OpenEZSheetUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CDF9B1C58E2DFA8EDAD2A2 /* OpenEZSheetUITests.swift */; };
+		4474A076A14F18FF8C8DFFD4 /* WatchReaderContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2DEDDD046B112DBB924D4A9 /* WatchReaderContent.swift */; };
+		4848B24527767AAA9260E1B2 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB1E12ADF9E54F4445D7FDB7 /* AppModel.swift */; };
+		4C8F74AF7D78F02B146A0550 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8728323CB6EBBFCB5CCED9 /* ShareViewController.swift */; };
+		4E3B1C92ECF5AD0130C524DC /* LocalizationCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 027C834F626A36342815EDC1 /* LocalizationCatalogTests.swift */; };
+		53062822BF08A818510562D1 /* WatchBlockViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB18A82CD181E0D78B5C341D /* WatchBlockViews.swift */; };
+		56302899F99A5C9AB8BF7A6E /* WatchSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DDC50E5FAFA46A276D48C63 /* WatchSnapshotTests.swift */; };
+		5B554E0C2E7AD99EC57BAAE5 /* OpenEZSheetWatchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10A589833E4B034A53F0F603 /* OpenEZSheetWatchUITests.swift */; };
+		5CE630E5866A1A8A46012A56 /* WatchAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9A3F6AF6418EE031913FC03 /* WatchAppModel.swift */; };
+		62B06D86880E4DDC2D8C63E6 /* EZSheetStore in Frameworks */ = {isa = PBXBuildFile; productRef = 206DF4529B4EF1B7D4D2DAA2 /* EZSheetStore */; };
+		7098D8A59B389C28A9409079 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 66C2DBFADA86ED773EAF281F /* Localizable.strings */; };
+		734579E66746F9BBB9A7AD36 /* EZSheetStore in Frameworks */ = {isa = PBXBuildFile; productRef = 651579BA2B538CB183E0C86E /* EZSheetStore */; };
+		73F798220591AC999FDA22FA /* ImportedTopicEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15BCA88B4A5F6077E40E03DD /* ImportedTopicEditor.swift */; };
+		8D0A7A8754CAC93481C850B4 /* ImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03C5B1339D4F79C71E9D4AD2 /* ImportView.swift */; };
+		8EDD21510AF8DF57485C5490 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D03198A8203C838E2907EC0B /* LibraryView.swift */; };
+		97A42A414ED1AAF770667EF0 /* OpenEZSheetWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABAA69C82D8117EC4D7C5B3E /* OpenEZSheetWatchApp.swift */; };
+		98CC17756CC81039AC8049CA /* OpenEZSheetWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C5A7D597C117ED0C1DD959E1 /* OpenEZSheetWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A972083CB353A4D95CF7A817 /* TopicReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E60BF079BEB682CBAD4AA52 /* TopicReaderView.swift */; };
+		AEC7A2D575A37D6DCEED7E7B /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6EFD086FE6923A38A68858 /* Utilities.swift */; };
+		B92E46E817A9E1D432999D41 /* Editors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E9FA18EB42E717365F93F8 /* Editors.swift */; };
+		BC1B04BBBF1F3A4B7DCDC442 /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = CF1FF4FA30711077E358654C /* SyncKit */; };
+		BE5D4D28260BC4A5254DFEC1 /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6BDABE888DF37509295A1B5 /* SyncKit */; };
+		C3C02E3F71A490FA97077D28 /* WatchReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13ABB9D5FB1B9D402B42713 /* WatchReaderView.swift */; };
+		C582A797895EC1EF92220563 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F85CF048ABE75F42A9014EE /* SettingsView.swift */; };
+		D5962E1753321A8B82C12604 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5DF468B7F90E0DC037799AE4 /* PrivacyInfo.xcprivacy */; };
+		D80FADF6435E14E3EE89E233 /* OpenEZSheetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAEEE10B055B869DFDB8668F /* OpenEZSheetApp.swift */; };
+		D9F96AC38E60A78E65336BBD /* WatchProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED6C70F87B72BD2C2B4AADB6 /* WatchProgress.swift */; };
+		DACE8E1653B98B52E26DC998 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = FD0F0CA78081FE762BE76BCE /* Localizable.strings */; };
+		DB44E4B31ED894C27D0614BF /* OpenEZSheetShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77812E3E6E64CB26F59C5DC6 /* OpenEZSheetShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E06D1CD3AFE974E7941B0814 /* EZSheetCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7EC49723F3D85E13761BA0F7 /* EZSheetCore */; };
+		E9D4030226D6635579C7E912 /* BlockViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5EC9E344A08AAECD404B753 /* BlockViews.swift */; };
+		F08A07797BF55D886AD5CADA /* SubjectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E50380972AE62DF2615879D /* SubjectView.swift */; };
+		F5F9313626F3DCD90BA18ED8 /* EZSheetCore in Frameworks */ = {isa = PBXBuildFile; productRef = B9F0102EB2907AEA732470A5 /* EZSheetCore */; };
+		F91904BCE009217459AD0B84 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 25ADE262DD234EDC41210C26 /* PrivacyInfo.xcprivacy */; };
+		F9BF610F6A348DA4C21966DF /* DocxKit in Frameworks */ = {isa = PBXBuildFile; productRef = 0B423AE2DBB03E8BCEB49929 /* DocxKit */; };
+		FC68E5BE6D2F35F07456814B /* WatchBlockViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB18A82CD181E0D78B5C341D /* WatchBlockViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		563CD7ED5ECD6C014BFBA55A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4AA8644F19D4D3A70ABDC437 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D7C7F42072FB81D5EE471FE6;
+			remoteInfo = OpenEZSheetWatch;
+		};
+		76A13F9DD92995D6D905BD5C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4AA8644F19D4D3A70ABDC437 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D7C7F42072FB81D5EE471FE6;
+			remoteInfo = OpenEZSheetWatch;
+		};
+		AD211E96CF051BCC9149F00F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4AA8644F19D4D3A70ABDC437 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F7E07EB5763493BB81DB9D64;
+			remoteInfo = OpenEZSheetShareExtension;
+		};
+		FD8E45D1B5ED3207B424FC79 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4AA8644F19D4D3A70ABDC437 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6AF52E883C1BE79D7DCA5C66;
+			remoteInfo = OpenEZSheet;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		590C69388B53867D57E43E59 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				98CC17756CC81039AC8049CA /* OpenEZSheetWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		65E75DF230C14099CE44485B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DB44E4B31ED894C27D0614BF /* OpenEZSheetShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01C67322423F0CBBD8F30BE2 /* EZSheetStore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = EZSheetStore; path = Packages/EZSheetStore; sourceTree = SOURCE_ROOT; };
+		027C834F626A36342815EDC1 /* LocalizationCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationCatalogTests.swift; sourceTree = "<group>"; };
+		03C5B1339D4F79C71E9D4AD2 /* ImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportView.swift; sourceTree = "<group>"; };
+		08E9FA18EB42E717365F93F8 /* Editors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Editors.swift; sourceTree = "<group>"; };
+		10A589833E4B034A53F0F603 /* OpenEZSheetWatchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenEZSheetWatchUITests.swift; sourceTree = "<group>"; };
+		15BCA88B4A5F6077E40E03DD /* ImportedTopicEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedTopicEditor.swift; sourceTree = "<group>"; };
+		25ADE262DD234EDC41210C26 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		28D59EB8A0006CD235C5CF9B /* WatchViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchViews.swift; sourceTree = "<group>"; };
+		2F7078C2DB16C0841D63D2DF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		32AA5B04BC383088B3D94B0C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		414790B5CEC2071205D1FB54 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		42836F44D361E9D5DCDB135B /* DocxKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DocxKit; path = Packages/DocxKit; sourceTree = SOURCE_ROOT; };
+		44CDF9B1C58E2DFA8EDAD2A2 /* OpenEZSheetUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenEZSheetUITests.swift; sourceTree = "<group>"; };
+		4D8728323CB6EBBFCB5CCED9 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		4F85CF048ABE75F42A9014EE /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5DDC50E5FAFA46A276D48C63 /* WatchSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSnapshotTests.swift; sourceTree = "<group>"; };
+		5DF468B7F90E0DC037799AE4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6CDBDA018EAF7E653A1172C3 /* OpenEZSheet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenEZSheet.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6D14FD452188E62E5101F3F8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6E60BF079BEB682CBAD4AA52 /* TopicReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicReaderView.swift; sourceTree = "<group>"; };
+		762DC9B8E4C1FA85F9B12FC5 /* EZSheetCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = EZSheetCore; path = Packages/EZSheetCore; sourceTree = SOURCE_ROOT; };
+		77812E3E6E64CB26F59C5DC6 /* OpenEZSheetShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OpenEZSheetShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		84F810861D65FFA1B8397116 /* OpenEZSheet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenEZSheet.entitlements; sourceTree = "<group>"; };
+		8DD89855FEFDAE5809A14ED5 /* OpenEZSheetWatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenEZSheetWatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E50380972AE62DF2615879D /* SubjectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectView.swift; sourceTree = "<group>"; };
+		8EF8E2EF08EB34764C84EDBC /* OpenEZSheetSnapshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenEZSheetSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9336AE6729DE31B9D0E2D4E4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9779F47A3E2C32198A5F84BF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AB18A82CD181E0D78B5C341D /* WatchBlockViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBlockViews.swift; sourceTree = "<group>"; };
+		ABAA69C82D8117EC4D7C5B3E /* OpenEZSheetWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenEZSheetWatchApp.swift; sourceTree = "<group>"; };
+		B9A3F6AF6418EE031913FC03 /* WatchAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchAppModel.swift; sourceTree = "<group>"; };
+		C13ABB9D5FB1B9D402B42713 /* WatchReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchReaderView.swift; sourceTree = "<group>"; };
+		C5A7D597C117ED0C1DD959E1 /* OpenEZSheetWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenEZSheetWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C717FB47B1FA629F152CDE20 /* SyncKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SyncKit; path = Packages/SyncKit; sourceTree = SOURCE_ROOT; };
+		D03198A8203C838E2907EC0B /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		D2DEDDD046B112DBB924D4A9 /* WatchReaderContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchReaderContent.swift; sourceTree = "<group>"; };
+		D6E4FB6F997B74D46619FFF4 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		DAEEE10B055B869DFDB8668F /* OpenEZSheetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenEZSheetApp.swift; sourceTree = "<group>"; };
+		DF6DBDF7672D96533EA21E3B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E6FAF8FE1F778CD76A90846B /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		EB2CB1AD2FE50F1C01D81193 /* OpenEZSheetUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenEZSheetUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED6C70F87B72BD2C2B4AADB6 /* WatchProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchProgress.swift; sourceTree = "<group>"; };
+		F5EC9E344A08AAECD404B753 /* BlockViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockViews.swift; sourceTree = "<group>"; };
+		FB1E12ADF9E54F4445D7FDB7 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		FE6EFD086FE6923A38A68858 /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		084ECEADFDE78AD4E107D4E0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E06D1CD3AFE974E7941B0814 /* EZSheetCore in Frameworks */,
+				62B06D86880E4DDC2D8C63E6 /* EZSheetStore in Frameworks */,
+				BE5D4D28260BC4A5254DFEC1 /* SyncKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7ED14782DA54B2D92379E23A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1BB91BE0687A7CF5F3B1B395 /* EZSheetCore in Frameworks */,
+				734579E66746F9BBB9A7AD36 /* EZSheetStore in Frameworks */,
+				F9BF610F6A348DA4C21966DF /* DocxKit in Frameworks */,
+				BC1B04BBBF1F3A4B7DCDC442 /* SyncKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B16EDD33E6B035D276A16546 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5F9313626F3DCD90BA18ED8 /* EZSheetCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		132B35FA7E1EF1BB003EAA50 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				66C2DBFADA86ED773EAF281F /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1F1B376BD6D0E7DA5754E4F8 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				132B35FA7E1EF1BB003EAA50 /* Resources */,
+				6D14FD452188E62E5101F3F8 /* Info.plist */,
+				ABAA69C82D8117EC4D7C5B3E /* OpenEZSheetWatchApp.swift */,
+				25ADE262DD234EDC41210C26 /* PrivacyInfo.xcprivacy */,
+				B9A3F6AF6418EE031913FC03 /* WatchAppModel.swift */,
+				AB18A82CD181E0D78B5C341D /* WatchBlockViews.swift */,
+				ED6C70F87B72BD2C2B4AADB6 /* WatchProgress.swift */,
+				D2DEDDD046B112DBB924D4A9 /* WatchReaderContent.swift */,
+				C13ABB9D5FB1B9D402B42713 /* WatchReaderView.swift */,
+				28D59EB8A0006CD235C5CF9B /* WatchViews.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		26445D8B9BF9081CAF354799 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3887EE0C4F6BD22C3588669F /* iOS */,
+				3707E8810B0834817F73B4DC /* ShareExtension */,
+				1F1B376BD6D0E7DA5754E4F8 /* Watch */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3707E8810B0834817F73B4DC /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				8726502A372A3C51ABD91D5C /* Resources */,
+				DF6DBDF7672D96533EA21E3B /* PrivacyInfo.xcprivacy */,
+				4D8728323CB6EBBFCB5CCED9 /* ShareViewController.swift */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		3887EE0C4F6BD22C3588669F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3BD7F9779F235830C2A6C71F /* Resources */,
+				FB1E12ADF9E54F4445D7FDB7 /* AppModel.swift */,
+				F5EC9E344A08AAECD404B753 /* BlockViews.swift */,
+				08E9FA18EB42E717365F93F8 /* Editors.swift */,
+				15BCA88B4A5F6077E40E03DD /* ImportedTopicEditor.swift */,
+				03C5B1339D4F79C71E9D4AD2 /* ImportView.swift */,
+				9779F47A3E2C32198A5F84BF /* Info.plist */,
+				D03198A8203C838E2907EC0B /* LibraryView.swift */,
+				84F810861D65FFA1B8397116 /* OpenEZSheet.entitlements */,
+				DAEEE10B055B869DFDB8668F /* OpenEZSheetApp.swift */,
+				5DF468B7F90E0DC037799AE4 /* PrivacyInfo.xcprivacy */,
+				4F85CF048ABE75F42A9014EE /* SettingsView.swift */,
+				8E50380972AE62DF2615879D /* SubjectView.swift */,
+				6E60BF079BEB682CBAD4AA52 /* TopicReaderView.swift */,
+				FE6EFD086FE6923A38A68858 /* Utilities.swift */,
+			);
+			path = iOS;
+			sourceTree = "<group>";
+		};
+		3BD7F9779F235830C2A6C71F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4BDA0381387CCAB8EDE7D6CE /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5C3252FEADE8EB8F518F121A /* SnapshotTests */ = {
+			isa = PBXGroup;
+			children = (
+				027C834F626A36342815EDC1 /* LocalizationCatalogTests.swift */,
+				5DDC50E5FAFA46A276D48C63 /* WatchSnapshotTests.swift */,
+			);
+			path = SnapshotTests;
+			sourceTree = "<group>";
+		};
+		68AA3AE376691A4ED921D08A /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				42836F44D361E9D5DCDB135B /* DocxKit */,
+				762DC9B8E4C1FA85F9B12FC5 /* EZSheetCore */,
+				01C67322423F0CBBD8F30BE2 /* EZSheetStore */,
+				C717FB47B1FA629F152CDE20 /* SyncKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		75FBAE5325A44DEDE452F32A /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				5C3252FEADE8EB8F518F121A /* SnapshotTests */,
+				E6D9667B65EF89F17A0F81AB /* UITests */,
+				79B131E05C30B80EC0396A11 /* WatchUITests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		79B131E05C30B80EC0396A11 /* WatchUITests */ = {
+			isa = PBXGroup;
+			children = (
+				10A589833E4B034A53F0F603 /* OpenEZSheetWatchUITests.swift */,
+			);
+			path = WatchUITests;
+			sourceTree = "<group>";
+		};
+		857EAEBAA13A13566C269D0A = {
+			isa = PBXGroup;
+			children = (
+				26445D8B9BF9081CAF354799 /* App */,
+				68AA3AE376691A4ED921D08A /* Packages */,
+				75FBAE5325A44DEDE452F32A /* Tests */,
+				B1E50AD01569A405808971C4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8726502A372A3C51ABD91D5C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FD0F0CA78081FE762BE76BCE /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B1E50AD01569A405808971C4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6CDBDA018EAF7E653A1172C3 /* OpenEZSheet.app */,
+				77812E3E6E64CB26F59C5DC6 /* OpenEZSheetShareExtension.appex */,
+				8EF8E2EF08EB34764C84EDBC /* OpenEZSheetSnapshotTests.xctest */,
+				EB2CB1AD2FE50F1C01D81193 /* OpenEZSheetUITests.xctest */,
+				C5A7D597C117ED0C1DD959E1 /* OpenEZSheetWatch.app */,
+				8DD89855FEFDAE5809A14ED5 /* OpenEZSheetWatchUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E6D9667B65EF89F17A0F81AB /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				44CDF9B1C58E2DFA8EDAD2A2 /* OpenEZSheetUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6AF52E883C1BE79D7DCA5C66 /* OpenEZSheet */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AF0C059C0347D6B478A5345 /* Build configuration list for PBXNativeTarget "OpenEZSheet" */;
+			buildPhases = (
+				18F0E07005A006D89932FFC4 /* Sources */,
+				0D00C7B2F3EED825C27F3D63 /* Resources */,
+				7ED14782DA54B2D92379E23A /* Frameworks */,
+				65E75DF230C14099CE44485B /* Embed Foundation Extensions */,
+				590C69388B53867D57E43E59 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBC1C9214080B7B32A930CFD /* PBXTargetDependency */,
+				212BD46D6B759607F8D09A4C /* PBXTargetDependency */,
+			);
+			name = OpenEZSheet;
+			packageProductDependencies = (
+				5A5A909CA36006FBE9CC9D15 /* EZSheetCore */,
+				651579BA2B538CB183E0C86E /* EZSheetStore */,
+				0B423AE2DBB03E8BCEB49929 /* DocxKit */,
+				CF1FF4FA30711077E358654C /* SyncKit */,
+			);
+			productName = OpenEZSheet;
+			productReference = 6CDBDA018EAF7E653A1172C3 /* OpenEZSheet.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7AFF45F3D44A556F10DD9F1D /* OpenEZSheetWatchUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F4EF7209C20DE8789EE3DA0 /* Build configuration list for PBXNativeTarget "OpenEZSheetWatchUITests" */;
+			buildPhases = (
+				522055A5721A50318739D90E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F05109C0F651923D2413335D /* PBXTargetDependency */,
+			);
+			name = OpenEZSheetWatchUITests;
+			packageProductDependencies = (
+			);
+			productName = OpenEZSheetWatchUITests;
+			productReference = 8DD89855FEFDAE5809A14ED5 /* OpenEZSheetWatchUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		8FC260F844E1263642BA35C3 /* OpenEZSheetSnapshotTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EDAB2D2EBD06A44557CBCCF3 /* Build configuration list for PBXNativeTarget "OpenEZSheetSnapshotTests" */;
+			buildPhases = (
+				CE50CCD054C8FC56B09E9804 /* Sources */,
+				B16EDD33E6B035D276A16546 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenEZSheetSnapshotTests;
+			packageProductDependencies = (
+				B9F0102EB2907AEA732470A5 /* EZSheetCore */,
+			);
+			productName = OpenEZSheetSnapshotTests;
+			productReference = 8EF8E2EF08EB34764C84EDBC /* OpenEZSheetSnapshotTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D7C7F42072FB81D5EE471FE6 /* OpenEZSheetWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F07356D1367229F667856BAD /* Build configuration list for PBXNativeTarget "OpenEZSheetWatch" */;
+			buildPhases = (
+				DB85EE86410DB11CDBF12A00 /* Sources */,
+				29B7388D1577F4E078F4D58C /* Resources */,
+				084ECEADFDE78AD4E107D4E0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenEZSheetWatch;
+			packageProductDependencies = (
+				7EC49723F3D85E13761BA0F7 /* EZSheetCore */,
+				206DF4529B4EF1B7D4D2DAA2 /* EZSheetStore */,
+				E6BDABE888DF37509295A1B5 /* SyncKit */,
+			);
+			productName = OpenEZSheetWatch;
+			productReference = C5A7D597C117ED0C1DD959E1 /* OpenEZSheetWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F2FAD100871A53DCF9C674FA /* OpenEZSheetUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75299A2C1F653A81F7A46CC4 /* Build configuration list for PBXNativeTarget "OpenEZSheetUITests" */;
+			buildPhases = (
+				6F7F90A37039C3D79DF4C0C9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7DFA22D83505C9F7898364B7 /* PBXTargetDependency */,
+			);
+			name = OpenEZSheetUITests;
+			packageProductDependencies = (
+			);
+			productName = OpenEZSheetUITests;
+			productReference = EB2CB1AD2FE50F1C01D81193 /* OpenEZSheetUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		F7E07EB5763493BB81DB9D64 /* OpenEZSheetShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5771D3B72768033A52C4BECD /* Build configuration list for PBXNativeTarget "OpenEZSheetShareExtension" */;
+			buildPhases = (
+				7FBB8347B7F39F8A5CE3BF09 /* Sources */,
+				C57654A539B53495FCA9BD97 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenEZSheetShareExtension;
+			packageProductDependencies = (
+			);
+			productName = OpenEZSheetShareExtension;
+			productReference = 77812E3E6E64CB26F59C5DC6 /* OpenEZSheetShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4AA8644F19D4D3A70ABDC437 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6AF52E883C1BE79D7DCA5C66 = {
+						ProvisioningStyle = Automatic;
+					};
+					7AFF45F3D44A556F10DD9F1D = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = D7C7F42072FB81D5EE471FE6;
+					};
+					8FC260F844E1263642BA35C3 = {
+						ProvisioningStyle = Automatic;
+					};
+					D7C7F42072FB81D5EE471FE6 = {
+						ProvisioningStyle = Automatic;
+					};
+					F2FAD100871A53DCF9C674FA = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 6AF52E883C1BE79D7DCA5C66;
+					};
+					F7E07EB5763493BB81DB9D64 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E324A03CE77E644B088A569F /* Build configuration list for PBXProject "OpenEZSheet" */;
+			developmentRegion = ru;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				ru,
+			);
+			mainGroup = 857EAEBAA13A13566C269D0A;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0F10ACBE4B4BB1DD71BA8E8E /* XCLocalSwiftPackageReference "Packages/DocxKit" */,
+				5B4BB134D932E291DF8F636E /* XCLocalSwiftPackageReference "Packages/EZSheetCore" */,
+				427C024106943FA2860EC13C /* XCLocalSwiftPackageReference "Packages/EZSheetStore" */,
+				670292121F2CEF871D30DC4C /* XCLocalSwiftPackageReference "Packages/SyncKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B1E50AD01569A405808971C4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6AF52E883C1BE79D7DCA5C66 /* OpenEZSheet */,
+				D7C7F42072FB81D5EE471FE6 /* OpenEZSheetWatch */,
+				F7E07EB5763493BB81DB9D64 /* OpenEZSheetShareExtension */,
+				8FC260F844E1263642BA35C3 /* OpenEZSheetSnapshotTests */,
+				F2FAD100871A53DCF9C674FA /* OpenEZSheetUITests */,
+				7AFF45F3D44A556F10DD9F1D /* OpenEZSheetWatchUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0D00C7B2F3EED825C27F3D63 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CD47476653FA70801E6A622 /* Localizable.strings in Resources */,
+				D5962E1753321A8B82C12604 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29B7388D1577F4E078F4D58C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7098D8A59B389C28A9409079 /* Localizable.strings in Resources */,
+				F91904BCE009217459AD0B84 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C57654A539B53495FCA9BD97 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DACE8E1653B98B52E26DC998 /* Localizable.strings in Resources */,
+				23B11F5FD648AF639CFC4F15 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		18F0E07005A006D89932FFC4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4848B24527767AAA9260E1B2 /* AppModel.swift in Sources */,
+				E9D4030226D6635579C7E912 /* BlockViews.swift in Sources */,
+				B92E46E817A9E1D432999D41 /* Editors.swift in Sources */,
+				8D0A7A8754CAC93481C850B4 /* ImportView.swift in Sources */,
+				73F798220591AC999FDA22FA /* ImportedTopicEditor.swift in Sources */,
+				8EDD21510AF8DF57485C5490 /* LibraryView.swift in Sources */,
+				D80FADF6435E14E3EE89E233 /* OpenEZSheetApp.swift in Sources */,
+				C582A797895EC1EF92220563 /* SettingsView.swift in Sources */,
+				F08A07797BF55D886AD5CADA /* SubjectView.swift in Sources */,
+				A972083CB353A4D95CF7A817 /* TopicReaderView.swift in Sources */,
+				AEC7A2D575A37D6DCEED7E7B /* Utilities.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		522055A5721A50318739D90E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B554E0C2E7AD99EC57BAAE5 /* OpenEZSheetWatchUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F7F90A37039C3D79DF4C0C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				42E45C057A4F0C5CD12D1E01 /* OpenEZSheetUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7FBB8347B7F39F8A5CE3BF09 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C8F74AF7D78F02B146A0550 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CE50CCD054C8FC56B09E9804 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E3B1C92ECF5AD0130C524DC /* LocalizationCatalogTests.swift in Sources */,
+				53062822BF08A818510562D1 /* WatchBlockViews.swift in Sources */,
+				0B792B49BF5F4CC92E375016 /* WatchReaderContent.swift in Sources */,
+				56302899F99A5C9AB8BF7A6E /* WatchSnapshotTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB85EE86410DB11CDBF12A00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97A42A414ED1AAF770667EF0 /* OpenEZSheetWatchApp.swift in Sources */,
+				5CE630E5866A1A8A46012A56 /* WatchAppModel.swift in Sources */,
+				FC68E5BE6D2F35F07456814B /* WatchBlockViews.swift in Sources */,
+				D9F96AC38E60A78E65336BBD /* WatchProgress.swift in Sources */,
+				4474A076A14F18FF8C8DFFD4 /* WatchReaderContent.swift in Sources */,
+				C3C02E3F71A490FA97077D28 /* WatchReaderView.swift in Sources */,
+				366467EEEF64607BAF2259C9 /* WatchViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		212BD46D6B759607F8D09A4C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D7C7F42072FB81D5EE471FE6 /* OpenEZSheetWatch */;
+			targetProxy = 563CD7ED5ECD6C014BFBA55A /* PBXContainerItemProxy */;
+		};
+		7DFA22D83505C9F7898364B7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6AF52E883C1BE79D7DCA5C66 /* OpenEZSheet */;
+			targetProxy = FD8E45D1B5ED3207B424FC79 /* PBXContainerItemProxy */;
+		};
+		DBC1C9214080B7B32A930CFD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F7E07EB5763493BB81DB9D64 /* OpenEZSheetShareExtension */;
+			targetProxy = AD211E96CF051BCC9149F00F /* PBXContainerItemProxy */;
+		};
+		F05109C0F651923D2413335D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D7C7F42072FB81D5EE471FE6 /* OpenEZSheetWatch */;
+			targetProxy = 76A13F9DD92995D6D905BD5C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		4BDA0381387CCAB8EDE7D6CE /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				32AA5B04BC383088B3D94B0C /* en */,
+				E6FAF8FE1F778CD76A90846B /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		66C2DBFADA86ED773EAF281F /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				2F7078C2DB16C0841D63D2DF /* en */,
+				D6E4FB6F997B74D46619FFF4 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		FD0F0CA78081FE762BE76BCE /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9336AE6729DE31B9D0E2D4E4 /* en */,
+				414790B5CEC2071205D1FB54 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		305D58F1F6B783D9054D879C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/iOS/OpenEZSheet.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				INFOPLIST_FILE = App/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.app;
+				PRODUCT_NAME = OpenEZSheet;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		36429B52FC814707CC29F8E6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		3A5DCF1118318B0ECF538CCD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				INFOPLIST_FILE = App/Watch/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.app.watchkitapp;
+				PRODUCT_NAME = OpenEZSheetWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		4A869B6EE86166568C941D27 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.watch.uitests;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = OpenEZSheetWatch;
+			};
+			name = Debug;
+		};
+		4DCF78250F748F4E5CF0F426 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/iOS/OpenEZSheet.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				INFOPLIST_FILE = App/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.app;
+				PRODUCT_NAME = OpenEZSheet;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		5146DC600EC0F69740C579BA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				INFOPLIST_FILE = App/Watch/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.app.watchkitapp;
+				PRODUCT_NAME = OpenEZSheetWatch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		56C8BE0ECF841D12988A748B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = App/ShareExtension/OpenEZSheetShare.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				INFOPLIST_FILE = App/ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.app.share;
+				PRODUCT_NAME = OpenEZSheetShareExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		56DB36D1C61F6EC765F4131D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OpenEZSheet;
+			};
+			name = Release;
+		};
+		74AAFFD206966DDDBABAED2B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		7B155B303B3E252E19B301A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = App/ShareExtension/OpenEZSheetShare.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				INFOPLIST_FILE = App/ShareExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.app.share;
+				PRODUCT_NAME = OpenEZSheetShareExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8CDCEA95ED24346F309D9BF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.snapshottests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AB765D23CC1AD434E07DFD18 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.watch.uitests;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = OpenEZSheetWatch;
+			};
+			name = Release;
+		};
+		E4F425FF43ABA98A98B712BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OpenEZSheet;
+			};
+			name = Debug;
+		};
+		EC0669FA4BD53A612D750790 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = GB4ZWPWS88;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.openezsheet.snapshottests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5771D3B72768033A52C4BECD /* Build configuration list for PBXNativeTarget "OpenEZSheetShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				56C8BE0ECF841D12988A748B /* Debug */,
+				7B155B303B3E252E19B301A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5AF0C059C0347D6B478A5345 /* Build configuration list for PBXNativeTarget "OpenEZSheet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				305D58F1F6B783D9054D879C /* Debug */,
+				4DCF78250F748F4E5CF0F426 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		75299A2C1F653A81F7A46CC4 /* Build configuration list for PBXNativeTarget "OpenEZSheetUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E4F425FF43ABA98A98B712BA /* Debug */,
+				56DB36D1C61F6EC765F4131D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8F4EF7209C20DE8789EE3DA0 /* Build configuration list for PBXNativeTarget "OpenEZSheetWatchUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A869B6EE86166568C941D27 /* Debug */,
+				AB765D23CC1AD434E07DFD18 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E324A03CE77E644B088A569F /* Build configuration list for PBXProject "OpenEZSheet" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74AAFFD206966DDDBABAED2B /* Debug */,
+				36429B52FC814707CC29F8E6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EDAB2D2EBD06A44557CBCCF3 /* Build configuration list for PBXNativeTarget "OpenEZSheetSnapshotTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC0669FA4BD53A612D750790 /* Debug */,
+				8CDCEA95ED24346F309D9BF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F07356D1367229F667856BAD /* Build configuration list for PBXNativeTarget "OpenEZSheetWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3A5DCF1118318B0ECF538CCD /* Debug */,
+				5146DC600EC0F69740C579BA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0F10ACBE4B4BB1DD71BA8E8E /* XCLocalSwiftPackageReference "Packages/DocxKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/DocxKit;
+		};
+		427C024106943FA2860EC13C /* XCLocalSwiftPackageReference "Packages/EZSheetStore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/EZSheetStore;
+		};
+		5B4BB134D932E291DF8F636E /* XCLocalSwiftPackageReference "Packages/EZSheetCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/EZSheetCore;
+		};
+		670292121F2CEF871D30DC4C /* XCLocalSwiftPackageReference "Packages/SyncKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SyncKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0B423AE2DBB03E8BCEB49929 /* DocxKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DocxKit;
+		};
+		206DF4529B4EF1B7D4D2DAA2 /* EZSheetStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EZSheetStore;
+		};
+		5A5A909CA36006FBE9CC9D15 /* EZSheetCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EZSheetCore;
+		};
+		651579BA2B538CB183E0C86E /* EZSheetStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EZSheetStore;
+		};
+		7EC49723F3D85E13761BA0F7 /* EZSheetCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EZSheetCore;
+		};
+		B9F0102EB2907AEA732470A5 /* EZSheetCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EZSheetCore;
+		};
+		CF1FF4FA30711077E358654C /* SyncKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncKit;
+		};
+		E6BDABE888DF37509295A1B5 /* SyncKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SyncKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4AA8644F19D4D3A70ABDC437 /* Project object */;
+}

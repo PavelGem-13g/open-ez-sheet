@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package-tests:
+    name: Swift package tests
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode and Swift versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Test EZSheetCore
+        run: swift test --package-path Packages/EZSheetCore
+
+      - name: Test EZSheetStore
+        run: swift test --package-path Packages/EZSheetStore
+
+      - name: Test DocxKit
+        run: swift test --package-path Packages/DocxKit
+
+      - name: Test SyncKit
+        run: swift test --package-path Packages/SyncKit
+
+  simulator-tests-and-builds:
+    name: Snapshot tests and target builds
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select an available iPhone simulator
+        id: simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)["devices"]
+          devices = [
+              device
+              for runtime, runtime_devices in data.items()
+              if "iOS" in runtime
+              for device in runtime_devices
+              if device.get("isAvailable") and "iPhone" in device["name"]
+          ]
+          print(devices[0]["udid"] if devices else "")
+          ')
+          if [ -z "$UDID" ]; then
+            echo "No available iPhone simulator found" >&2
+            exit 1
+          fi
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Snapshot and localization tests
+        run: |
+          xcodebuild -project OpenEZSheet.xcodeproj \
+            -scheme OpenEZSheetSnapshotTests \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO test
+
+      - name: Build Share Extension
+        run: |
+          xcodebuild -project OpenEZSheet.xcodeproj \
+            -scheme OpenEZSheetShareExtension \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO build
+
+      - name: Build Watch app
+        run: |
+          xcodebuild -project OpenEZSheet.xcodeproj \
+            -scheme OpenEZSheetWatch \
+            -destination 'generic/platform=watchOS Simulator' \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO build

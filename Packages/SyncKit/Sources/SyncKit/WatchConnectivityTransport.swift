@@ -1,0 +1,320 @@
+import Foundation
+import EZSheetCore
+import EZSheetStore
+
+public enum AckDictionary {
+    public static func encode(_ ack: WatchAck) -> [String: Any] {
+        var dict: [String: Any] = [
+            "type": "ezsheet.ack",
+            "subjectId": ack.subjectId,
+            "revision": ack.revision,
+            "contentHash": ack.contentHash,
+            "installed": ack.installed
+        ]
+        if let watchRevision = ack.watchRevision { dict["watchRevision"] = watchRevision }
+        if let errorCode = ack.errorCode { dict["errorCode"] = errorCode }
+        if let message = ack.message { dict["message"] = message }
+        return dict
+    }
+
+    public static func decode(_ dict: [String: Any]) -> WatchAck? {
+        if let type = dict["type"] as? String, type != "ezsheet.ack" { return nil }
+        guard let subjectId = dict["subjectId"] as? String,
+              let revision = dict["revision"] as? Int,
+              let contentHash = dict["contentHash"] as? String,
+              let installed = dict["installed"] as? Bool else {
+            return nil
+        }
+        return WatchAck(
+            subjectId: subjectId,
+            revision: revision,
+            contentHash: contentHash,
+            installed: installed,
+            watchRevision: dict["watchRevision"] as? Int,
+            errorCode: dict["errorCode"] as? String,
+            message: dict["message"] as? String
+        )
+    }
+}
+
+#if os(iOS)
+import WatchConnectivity
+
+/// iPhone side of WatchConnectivity: transfers bundle files and awaits watch acknowledgements.
+public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDelegate, @unchecked Sendable {
+    private let session: WCSession?
+    private let lock = NSLock()
+    private var isActivated = false
+    private var activationWaiters: [CheckedContinuation<Void, Error>] = []
+    private var pendingAcks: [String: CheckedContinuation<WatchAck, Error>] = [:]
+    private var pendingTimeouts: [String: Task<Void, Never>] = [:]
+    private let ackTimeoutNanoseconds: UInt64
+    /// Called when WatchConnectivity reports that a paired watch became available.
+    public var onWatchAvailabilityChanged: (@Sendable () -> Void)?
+
+    public init(ackTimeoutNanoseconds: UInt64 = 20_000_000_000) {
+        self.ackTimeoutNanoseconds = ackTimeoutNanoseconds
+        self.session = WCSession.isSupported() ? WCSession.default : nil
+        super.init()
+        if let session {
+            session.delegate = self
+            session.activate()
+        }
+    }
+
+    /// True when a paired watch with the companion app installed can receive bundles.
+    public var canAutoSync: Bool {
+        guard let session else { return false }
+        return session.isPaired && session.isWatchAppInstalled
+    }
+
+    private static func key(subjectId: String, revision: Int, contentHash: String) -> String {
+        "\(subjectId)|\(revision)|\(contentHash)"
+    }
+
+    private func ensureActivated() async throws {
+        guard let session else {
+            throw SyncError.transport("WatchConnectivity недоступен на этом устройстве")
+        }
+        if session.activationState == .activated { return }
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            lock.lock()
+            if isActivated {
+                lock.unlock()
+                continuation.resume()
+            } else {
+                activationWaiters.append(continuation)
+                lock.unlock()
+            }
+        }
+    }
+
+    public func updateApplicationContext(_ context: [String: String]) async throws {
+        try await ensureActivated()
+        guard let session else { throw SyncError.transport("WatchConnectivity недоступен") }
+        do {
+            try session.updateApplicationContext(context)
+        } catch {
+            throw SyncError.transport(error.localizedDescription)
+        }
+    }
+
+    public func transfer(_ bundle: OutboundBundle) async throws -> WatchAck {
+        try Task.checkCancellation()
+        try await ensureActivated()
+        guard let session else { throw SyncError.transport("WatchConnectivity недоступен") }
+        guard session.isPaired else {
+            throw SyncError.transport("Apple Watch не сопряжены с iPhone")
+        }
+        let key = Self.key(subjectId: bundle.subjectId, revision: bundle.revision, contentHash: bundle.contentHash)
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<WatchAck, Error>) in
+                lock.lock()
+                if pendingAcks[key] != nil {
+                    lock.unlock()
+                    continuation.resume(throwing: SyncError.transport("Передача этой ревизии уже выполняется"))
+                    return
+                }
+                pendingAcks[key] = continuation
+                let timeout = Task { [weak self] in
+                    guard let self else { return }
+                    try? await Task.sleep(nanoseconds: self.ackTimeoutNanoseconds)
+                    if Task.isCancelled { return }
+                    self.finishPending(key: key, result: .failure(SyncError.ackTimeout))
+                }
+                pendingTimeouts[key] = timeout
+                lock.unlock()
+
+                let metadata: [String: Any] = [
+                    "type": "ezsheet.bundle",
+                    "subjectId": bundle.subjectId,
+                    "revision": bundle.revision,
+                    "contentHash": bundle.contentHash
+                ]
+                _ = session.transferFile(bundle.fileURL, metadata: metadata)
+            }
+        } onCancel: {
+            self.finishPending(key: key, result: .failure(SyncError.cancelled))
+        }
+    }
+
+    private func finishPending(key: String, result: Result<WatchAck, Error>) {
+        lock.lock()
+        let continuation = pendingAcks.removeValue(forKey: key)
+        let timeout = pendingTimeouts.removeValue(forKey: key)
+        lock.unlock()
+        timeout?.cancel()
+        guard let continuation else { return }
+        switch result {
+        case .success(let ack): continuation.resume(returning: ack)
+        case .failure(let error): continuation.resume(throwing: error)
+        }
+    }
+
+    private func handleAckDictionary(_ dict: [String: Any]) {
+        guard let ack = AckDictionary.decode(dict) else { return }
+        let key = Self.key(subjectId: ack.subjectId, revision: ack.revision, contentHash: ack.contentHash)
+        finishPending(key: key, result: .success(ack))
+    }
+
+    public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        lock.lock()
+        let waiters = activationWaiters
+        activationWaiters.removeAll()
+        if activationState == .activated && error == nil {
+            isActivated = true
+        }
+        lock.unlock()
+        for waiter in waiters {
+            if activationState == .activated && error == nil {
+                waiter.resume()
+            } else {
+                waiter.resume(throwing: SyncError.transport(error?.localizedDescription ?? "Не удалось активировать WatchConnectivity"))
+            }
+        }
+        if activationState == .activated && canAutoSync {
+            onWatchAvailabilityChanged?()
+        }
+    }
+
+    public func sessionDidBecomeInactive(_ session: WCSession) {}
+
+    public func sessionDidDeactivate(_ session: WCSession) {
+        session.activate()
+    }
+
+    public func sessionWatchStateDidChange(_ session: WCSession) {
+        if canAutoSync {
+            onWatchAvailabilityChanged?()
+        }
+    }
+
+    public func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        handleAckDictionary(message)
+    }
+
+    public func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        handleAckDictionary(message)
+        replyHandler(["type": "ezsheet.ack.received"])
+    }
+
+    public func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {
+        handleAckDictionary(userInfo)
+    }
+
+    public func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+        guard let error else { return }
+        let metadata = fileTransfer.file.metadata ?? [:]
+        guard let subjectId = metadata["subjectId"] as? String,
+              let revision = metadata["revision"] as? Int,
+              let contentHash = metadata["contentHash"] as? String else { return }
+        let key = Self.key(subjectId: subjectId, revision: revision, contentHash: contentHash)
+        finishPending(key: key, result: .failure(SyncError.transport(error.localizedDescription)))
+    }
+}
+#endif
+
+#if os(watchOS)
+import WatchConnectivity
+
+/// Watch side of WatchConnectivity: copies incoming bundle files and sends acknowledgements.
+public final class WatchConnectivityBridge: NSObject, WCSessionDelegate, @unchecked Sendable {
+    private let session: WCSession?
+    private let onBundle: @Sendable (URL) async -> WatchAck
+    private let onContext: (@Sendable ([String: String]) -> Void)?
+    private let lock = NSLock()
+    private var pendingAcks: [[String: Any]] = []
+    private var activated = false
+
+    public init(
+        onContext: (@Sendable ([String: String]) -> Void)? = nil,
+        onBundle: @escaping @Sendable (URL) async -> WatchAck
+    ) {
+        self.onContext = onContext
+        self.onBundle = onBundle
+        self.session = WCSession.isSupported() ? WCSession.default : nil
+        super.init()
+        if let session {
+            session.delegate = self
+            session.activate()
+        }
+    }
+
+    public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        lock.lock()
+        activated = activationState == .activated && error == nil
+        let queued = pendingAcks
+        pendingAcks.removeAll()
+        lock.unlock()
+        for dict in queued { deliver(dict) }
+        if activated {
+            let context = Self.stringContext(session.applicationContext)
+            if !context.isEmpty { onContext?(context) }
+        }
+    }
+
+    public func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        let context = Self.stringContext(applicationContext)
+        if !context.isEmpty { onContext?(context) }
+    }
+
+    private static func stringContext(_ dict: [String: Any]) -> [String: String] {
+        var result: [String: String] = [:]
+        for (key, value) in dict {
+            if let string = value as? String {
+                result[key] = string
+            } else if let number = value as? NSNumber {
+                result[key] = number.stringValue
+            } else if let number = value as? Int {
+                result[key] = String(number)
+            }
+        }
+        return result
+    }
+
+    public func session(_ session: WCSession, didReceive file: WCSessionFile) {
+        // The system deletes the incoming file after this delegate returns, so copy it first.
+        let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("ezsheet-incoming", isDirectory: true)
+        try? FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        let copyURL = tempDir.appendingPathComponent("bundle-\(UUID().uuidString.lowercased()).zip")
+        do {
+            try FileManager.default.copyItem(at: file.fileURL, to: copyURL)
+        } catch {
+            return
+        }
+        Task { [weak self] in
+            guard let self else { return }
+            let ack = await self.onBundle(copyURL)
+            try? FileManager.default.removeItem(at: copyURL)
+            self.sendAck(ack)
+        }
+    }
+
+    public func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        replyHandler(["type": "ezsheet.ack.received"])
+    }
+
+    public func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any] = [:]) {}
+
+    private func sendAck(_ ack: WatchAck) {
+        let dict = AckDictionary.encode(ack)
+        lock.lock()
+        let canSend = activated && session?.activationState == .activated
+        if !canSend { pendingAcks.append(dict) }
+        lock.unlock()
+        guard canSend else { return }
+        deliver(dict)
+    }
+
+    private func deliver(_ dict: [String: Any]) {
+        guard let session else { return }
+        if session.isReachable {
+            session.sendMessage(dict, replyHandler: nil) { _ in
+                session.transferUserInfo(dict)
+            }
+        } else {
+            session.transferUserInfo(dict)
+        }
+    }
+}
+#endif
