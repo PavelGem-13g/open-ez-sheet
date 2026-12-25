@@ -107,6 +107,9 @@ public actor SyncEngine {
             } catch {
                 lastError = error
                 log?("sync \(subjectId) attempt \(attempt) failed: \(error.localizedDescription)")
+                if let syncError = error as? SyncError, !syncError.isRetryable {
+                    break
+                }
                 if attempt < maxAttempts {
                     if retryDelayNanoseconds > 0 {
                         try? await Task.sleep(nanoseconds: retryDelayNanoseconds * UInt64(attempt))

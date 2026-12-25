@@ -27,19 +27,24 @@ final class ShareViewController: UIViewController {
             return
         }
         let providers = items.flatMap { $0.attachments ?? [] }
-        let docxType = UTType(filenameExtension: "docx") ?? .data
-        guard let provider = providers.first(where: { $0.hasItemConformingToTypeIdentifier(docxType.identifier) }) ?? providers.first else {
-            finish(message: NSLocalizedString("Не найден файл для импорта.", comment: ""))
+        let supportedTypes = Self.supportedFileTypes
+        func matches(_ provider: NSItemProvider) -> String? {
+            if let id = provider.registeredTypeIdentifiers.first(where: { identifier in
+                guard let type = UTType(identifier) else { return false }
+                return supportedTypes.contains { type.conforms(to: $0) }
+            }) {
+                return id
+            }
+            return nil
+        }
+        guard let provider = providers.first(where: { matches($0) != nil }) else {
+            let message = providers.isEmpty
+                ? NSLocalizedString("Не найден файл для импорта.", comment: "")
+                : NSLocalizedString("Формат файла не поддерживается.", comment: "")
+            finish(message: message)
             return
         }
-        let typeIdentifier: String
-        if provider.hasItemConformingToTypeIdentifier(docxType.identifier) {
-            typeIdentifier = docxType.identifier
-        } else if provider.hasItemConformingToTypeIdentifier(UTType.zip.identifier) {
-            typeIdentifier = UTType.zip.identifier
-        } else {
-            typeIdentifier = provider.registeredTypeIdentifiers.first ?? UTType.data.identifier
-        }
+        let typeIdentifier = matches(provider) ?? provider.registeredTypeIdentifiers.first ?? UTType.data.identifier
 
         provider.loadFileRepresentation(forTypeIdentifier: typeIdentifier) { [weak self] url, error in
             guard let self else { return }
@@ -55,7 +60,14 @@ final class ShareViewController: UIViewController {
                 }
                 let inbox = container.appendingPathComponent("PendingImports", isDirectory: true)
                 try FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: true)
-                let originalName = (url.lastPathComponent as NSString).lastPathComponent
+                let candidateName = (url.lastPathComponent as NSString).lastPathComponent
+                let suggested = (provider.suggestedName ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                let originalName: String
+                if (candidateName as NSString).pathExtension.isEmpty, !suggested.isEmpty {
+                    originalName = (suggested as NSString).lastPathComponent
+                } else {
+                    originalName = candidateName
+                }
                 let destination = inbox.appendingPathComponent("\(Int(Date().timeIntervalSince1970))_\(originalName)")
                 try? FileManager.default.removeItem(at: destination)
                 try FileManager.default.copyItem(at: url, to: destination)
@@ -73,6 +85,16 @@ final class ShareViewController: UIViewController {
             }
         }
     }
+
+    private static let supportedFileTypes: [UTType] = {
+        var types: [UTType] = [.pdf, .plainText, .rtf, .html, .image]
+        for ext in ["docx", "doc", "odt", "epub", "fb2", "tex", "texz", "md", "markdown", "xhtml", "heic", "heif"] {
+            if let type = UTType(filenameExtension: ext) { types.append(type) }
+        }
+        types.append(.zip)
+        var seen = Set<String>()
+        return types.filter { seen.insert($0.identifier).inserted }
+    }()
 
     private func finish(message: String?, savedName: String? = nil) {
         if let message {

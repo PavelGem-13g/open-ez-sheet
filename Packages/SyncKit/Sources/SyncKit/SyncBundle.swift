@@ -96,8 +96,9 @@ public enum SyncBundleCodec {
         try writeProtected(manifestData, to: directory.appendingPathComponent("manifest.json"))
         filesToZip.append(("manifest.json", manifestData))
 
-        let zipURL = root.appendingPathComponent("\(bundleId).zip")
-        try? FileManager.default.removeItem(at: zipURL)
+        // Each build gets its own file URL: concurrent syncs of the same revision must not
+        // overwrite an archive that is still being handed to WatchConnectivity.
+        let zipURL = root.appendingPathComponent("\(bundleId)-\(UUID().uuidString.lowercased()).zip")
         let archive = try Archive(url: zipURL, accessMode: .create)
         for item in filesToZip.sorted(by: { $0.relativePath < $1.relativePath }) {
             try Task.checkCancellation()
@@ -116,6 +117,12 @@ public enum SyncBundleCodec {
                 }
             )
         }
+        #if os(iOS)
+        try? FileManager.default.setAttributes(
+            [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication],
+            ofItemAtPath: zipURL.path
+        )
+        #endif
         let attrs = try FileManager.default.attributesOfItem(atPath: zipURL.path)
         let byteCount = (attrs[.size] as? NSNumber)?.intValue ?? 0
         return BuiltBundle(

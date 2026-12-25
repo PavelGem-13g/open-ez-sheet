@@ -26,7 +26,7 @@ struct SubjectView: View {
                             ContentUnavailableView {
                                 Label("Вопросы не найдены", systemImage: "magnifyingglass")
                             } description: {
-                                Text(EZL(query.isEmpty ? "Добавьте вопрос вручную или импортируйте DOCX." : "Попробуйте изменить запрос."))
+                                Text(EZL(query.isEmpty ? "Добавьте вопрос вручную или импортируйте документ." : "Попробуйте изменить запрос."))
                             }
                         } else {
                             ForEach(topics) { topic in

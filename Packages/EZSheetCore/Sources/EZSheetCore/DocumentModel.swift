@@ -403,19 +403,27 @@ public struct ParseResult: Sendable {
     public let stats: ParseStats
     public let sourceSHA256: String
     public let assetData: [String: Data]
+    /// Версия парсера, которой создан результат (например, `md-2.0.0`).
+    public let parserVersion: String
+    /// Фактически определённый формат исходного файла (например, `pdf`, `markdown`).
+    public let format: String?
 
     public init(
         document: NormalizedDocument,
         diagnostics: [Diagnostic],
         stats: ParseStats,
         sourceSHA256: String,
-        assetData: [String: Data]
+        assetData: [String: Data],
+        parserVersion: String = ParserInfo.version,
+        format: String? = nil
     ) {
         self.document = document
         self.diagnostics = diagnostics
         self.stats = stats
         self.sourceSHA256 = sourceSHA256
         self.assetData = assetData
+        self.parserVersion = parserVersion
+        self.format = format
     }
 }
 
@@ -429,6 +437,19 @@ public enum ParserError: Error, LocalizedError, Equatable, Sendable {
     case xmlMalformed(String)
     case emptyFile
     case cancelled
+    case unsupportedFormat(String)
+    case encodingUnsupported
+    case corruptedContainer
+    case pdfPasswordRequired
+    case pdfWrongPassword
+    case pdfNoTextLayer
+    case ocrUnavailable
+    case ocrFailed
+    case ocrRequired
+    case pdfCorrupted
+    case pdfPermissionsRestricted
+    case notEPUB
+    case epubDRMProtected
 
     public var code: String {
         switch self {
@@ -441,6 +462,19 @@ public enum ParserError: Error, LocalizedError, Equatable, Sendable {
         case .xmlMalformed: return "xml_malformed"
         case .emptyFile: return "empty_file"
         case .cancelled: return "cancelled"
+        case .unsupportedFormat: return "unsupported_format"
+        case .encodingUnsupported: return "encoding_unsupported"
+        case .corruptedContainer: return "corrupted_container"
+        case .pdfPasswordRequired: return "pdf_password_required"
+        case .pdfWrongPassword: return "pdf_wrong_password"
+        case .pdfNoTextLayer: return "pdf_no_text_layer"
+        case .ocrUnavailable: return "pdf_ocr_unavailable"
+        case .ocrFailed: return "pdf_ocr_page_failed"
+        case .ocrRequired: return "ocr_required"
+        case .pdfCorrupted: return "pdf_corrupted"
+        case .pdfPermissionsRestricted: return "pdf_permissions_restricted"
+        case .notEPUB: return "not_epub"
+        case .epubDRMProtected: return "epub_drm_protected"
         }
     }
 
@@ -455,6 +489,19 @@ public enum ParserError: Error, LocalizedError, Equatable, Sendable {
         case .xmlMalformed(let what): return EZLF("Повреждён XML: %@.", EZL(what))
         case .emptyFile: return EZL("Файл пуст.")
         case .cancelled: return EZL("Импорт отменён.")
+        case .unsupportedFormat(let hint): return hint.isEmpty ? EZL("Формат файла не поддерживается.") : hint
+        case .encodingUnsupported: return EZL("Не удалось определить кодировку текста. Выберите кодировку вручную.")
+        case .corruptedContainer: return EZL("Файл повреждён или имеет неверную структуру контейнера.")
+        case .pdfPasswordRequired: return EZL("PDF защищён паролем. Введите пароль для импорта.")
+        case .pdfWrongPassword: return EZL("Неверный пароль PDF.")
+        case .pdfNoTextLayer: return EZL("В PDF не найден текстовый слой, а OCR не дал результата.")
+        case .ocrUnavailable: return EZL("Распознавание текста на этом устройстве недоступно.")
+        case .ocrFailed: return EZL("Не удалось распознать текст на изображении.")
+        case .ocrRequired: return EZL("Для импорта изображения включите распознавание текста (OCR).")
+        case .pdfCorrupted: return EZL("PDF повреждён или не читается. Пересохраните файл и повторите импорт.")
+        case .pdfPermissionsRestricted: return EZL("Документ PDF запрещает извлечение текста. Подтвердите импорт, чтобы продолжить.")
+        case .notEPUB: return EZL("Архив не является корректной книгой EPUB.")
+        case .epubDRMProtected: return EZL("Книга EPUB защищена DRM и не может быть импортирована.")
         }
     }
 }

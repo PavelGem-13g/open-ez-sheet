@@ -31,6 +31,9 @@ jobs:
       - name: Test DocxKit
         run: swift test --package-path Packages/DocxKit
 
+      - name: Test FormatKit
+        run: swift test --package-path Packages/FormatKit
+
       - name: Test SyncKit
         run: swift test --package-path Packages/SyncKit
 

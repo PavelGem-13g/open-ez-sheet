@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 import EZSheetCore
 import EZSheetStore
-import DocxKit
+import FormatKit
 import SyncKit
 
 struct ImportPreview {
@@ -12,6 +12,7 @@ struct ImportPreview {
     var matches: [ImportMatch]
     var titleOverride: String
     var h1AsTopics: Bool
+    var descriptor: FormatDescriptor?
 }
 
 struct ImportSuccessInfo: Identifiable {
@@ -44,7 +45,7 @@ enum ImportPhase: Equatable {
         switch (lhs, rhs) {
         case (.idle, .idle): return true
         case (.working(let a), .working(let b)): return a == b
-        case (.preview(let a), .preview(let b)): return a.tempURL == b.tempURL && a.h1AsTopics == b.h1AsTopics && a.titleOverride == b.titleOverride
+        case (.preview(let a), .preview(let b)): return a.tempURL == b.tempURL && a.h1AsTopics == b.h1AsTopics && a.titleOverride == b.titleOverride && a.descriptor == b.descriptor
         case (.success(let a), .success(let b)): return a.id == b.id
         case (.error(let a), .error(let b)): return a.id == b.id
         default: return false
@@ -55,7 +56,7 @@ enum ImportPhase: Equatable {
 @MainActor
 final class AppModel: ObservableObject {
     let store: EZSheetStore
-    let parser = DocxParser()
+    let parser = DocumentParser()
     let transport: PhoneWatchSyncTransport
     let syncEngine: SyncEngine
 
@@ -228,9 +229,9 @@ final class AppModel: ObservableObject {
         }
     }
 
-    private func runImport(url: URL, h1AsTopics: Bool, titleOverride: String, copySource: Bool, token: Int) async {
+    private func runImport(url: URL, h1AsTopics: Bool, titleOverride: String, copySource: Bool, token: Int, pdfPassword: String? = nil, acceptRestrictedPermissions: Bool = false) async {
         guard token == importGeneration else { return }
-        phase = .working(copySource ? EZL("Подготовка файла…") : EZL("Разбор DOCX на устройстве…"))
+        phase = .working(copySource ? EZL("Подготовка файла…") : EZL("Разбор документа на устройстве…"))
         let fileName = url.lastPathComponent
         var workingURL = url
         var copied = false
@@ -263,9 +264,11 @@ final class AppModel: ObservableObject {
         lastAttempt = (fileName: fileName, h1AsTopics: h1AsTopics, titleOverride: titleOverride)
         do {
             try Task.checkCancellation()
-            phase = .working(EZL("Разбор DOCX на устройстве…"))
-            var options = ParseOptions.default
+            phase = .working(EZL("Разбор документа на устройстве…"))
+            var options = DocumentImportOptions.default
             options.h1AsTopics = h1AsTopics
+            options.pdfPassword = pdfPassword
+            options.acceptRestrictedPermissions = acceptRestrictedPermissions
             let result = try await parser.parse(url: workingURL, options: options)
             try Task.checkCancellation()
             guard token == importGeneration else {
@@ -279,9 +282,10 @@ final class AppModel: ObservableObject {
                 result: result,
                 matches: matches,
                 titleOverride: titleOverride,
-                h1AsTopics: h1AsTopics
+                h1AsTopics: h1AsTopics,
+                descriptor: result.format.flatMap(ImportFormat.init(rawValue:))?.descriptor
             ))
-            log("import parsed topics=\(result.stats.topicCount) tables=\(result.stats.tableCount) code=\(result.stats.codeBlockCount) list=\(result.stats.listItemCount) diagnostics=\(result.diagnostics.count)")
+            log("import parsed format=\(result.format ?? "unknown") topics=\(result.stats.topicCount) tables=\(result.stats.tableCount) code=\(result.stats.codeBlockCount) list=\(result.stats.listItemCount) diagnostics=\(result.diagnostics.count)")
         } catch is CancellationError {
             if copied { try? FileManager.default.removeItem(at: workingURL) }
             guard token == importGeneration else { return }
@@ -330,14 +334,16 @@ final class AppModel: ObservableObject {
         phase = .preview(preview)
     }
 
-    private func runImport(url: URL, h1AsTopics: Bool, titleOverride: String, copySource: Bool, displayName: String, token: Int) async {
+    private func runImport(url: URL, h1AsTopics: Bool, titleOverride: String, copySource: Bool, displayName: String, token: Int, pdfPassword: String? = nil, acceptRestrictedPermissions: Bool = false) async {
         guard token == importGeneration else { return }
         phase = .working(EZL("Пересчёт структуры…"))
         lastAttempt = (fileName: displayName, h1AsTopics: h1AsTopics, titleOverride: titleOverride)
         do {
             try Task.checkCancellation()
-            var options = ParseOptions.default
+            var options = DocumentImportOptions.default
             options.h1AsTopics = h1AsTopics
+            options.pdfPassword = pdfPassword
+            options.acceptRestrictedPermissions = acceptRestrictedPermissions
             let result = try await parser.parse(url: url, options: options)
             try Task.checkCancellation()
             guard token == importGeneration else { return }
@@ -348,7 +354,8 @@ final class AppModel: ObservableObject {
                 result: result,
                 matches: matches,
                 titleOverride: titleOverride,
-                h1AsTopics: h1AsTopics
+                h1AsTopics: h1AsTopics,
+                descriptor: result.format.flatMap(ImportFormat.init(rawValue:))?.descriptor
             ))
             log("import reparsed topics=\(result.stats.topicCount) h1AsTopics=\(h1AsTopics)")
         } catch is CancellationError {
@@ -427,6 +434,44 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Retries a password-protected PDF with a password kept only in memory for this attempt.
+    func retryPDFImport(password: String) {
+        guard let failedCopyURL else { return }
+        cancelImportTaskOnly()
+        let token = importGeneration
+        let attempt = lastAttempt
+        importTask = Task { [weak self] in
+            await self?.runImport(
+                url: failedCopyURL,
+                h1AsTopics: attempt?.h1AsTopics ?? true,
+                titleOverride: attempt?.titleOverride ?? "",
+                copySource: false,
+                displayName: attempt?.fileName ?? failedCopyURL.lastPathComponent,
+                token: token,
+                pdfPassword: password
+            )
+        }
+    }
+
+    /// Continues importing a PDF after the user explicitly confirms restricted permissions.
+    func confirmRestrictedPDFImport() {
+        guard let failedCopyURL else { return }
+        cancelImportTaskOnly()
+        let token = importGeneration
+        let attempt = lastAttempt
+        importTask = Task { [weak self] in
+            await self?.runImport(
+                url: failedCopyURL,
+                h1AsTopics: attempt?.h1AsTopics ?? true,
+                titleOverride: attempt?.titleOverride ?? "",
+                copySource: false,
+                displayName: attempt?.fileName ?? failedCopyURL.lastPathComponent,
+                token: token,
+                acceptRestrictedPermissions: true
+            )
+        }
+    }
+
     func confirmImport(choice: ImportConflictChoice) {
         guard case .preview(let preview) = phase else { return }
         let titleOverride = preview.titleOverride.trimmed
@@ -460,12 +505,17 @@ final class AppModel: ObservableObject {
         let inbox = container.appendingPathComponent("PendingImports", isDirectory: true)
         let fm = FileManager.default
         guard let files = try? fm.contentsOfDirectory(at: inbox, includingPropertiesForKeys: [.creationDateKey], options: [.skipsHiddenFiles]) else { return }
-        let docx = files.filter { $0.pathExtension.lowercased() == "docx" }.sorted { a, b in
+        let supportedExtensions = Set(FormatRegistry.supportedExtensions)
+        let pending = files.filter { url in
+            let lower = url.lastPathComponent.lowercased()
+            if lower.hasSuffix(".fb2.zip") { return true }
+            return supportedExtensions.contains(url.pathExtension.lowercased())
+        }.sorted { a, b in
             let da = (try? a.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? .distantPast
             let db = (try? b.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? .distantPast
             return da < db
         }
-        guard let first = docx.first else { return }
+        guard let first = pending.first else { return }
         let tmpDir = fm.temporaryDirectory.appendingPathComponent("ezsheet-import", isDirectory: true)
         try? fm.createDirectory(at: tmpDir, withIntermediateDirectories: true)
         let originalName = first.lastPathComponent.replacingOccurrences(of: #"^\d+_"#, with: "", options: .regularExpression)

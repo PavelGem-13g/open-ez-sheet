@@ -229,8 +229,28 @@ public enum SyncError: Error, LocalizedError, Equatable, Sendable {
     case revisionConflict(Int)
     case insufficientSpace(needed: Int64, available: Int64)
     case transport(String)
+    case watchAppNotInstalled
     case ackTimeout
     case cancelled
+
+    /// Maps WatchConnectivity failures to clear, actionable sync errors.
+    /// `WCErrorDomain` code 7006 is `WCErrorCodeWatchAppNotInstalled`.
+    public static func fromWatchConnectivity(domain: String, code: Int, message: String) -> SyncError {
+        if domain == "WCErrorDomain", code == 7006 {
+            return .watchAppNotInstalled
+        }
+        return .transport(message)
+    }
+
+    /// Whether `SyncEngine` should retry the operation after this error.
+    public var isRetryable: Bool {
+        switch self {
+        case .watchAppNotInstalled, .cancelled:
+            return false
+        default:
+            return true
+        }
+    }
 
     public var code: String {
         switch self {
@@ -244,6 +264,7 @@ public enum SyncError: Error, LocalizedError, Equatable, Sendable {
         case .revisionConflict: return "revision_conflict"
         case .insufficientSpace: return "insufficient_space"
         case .transport: return "transport_error"
+        case .watchAppNotInstalled: return "watch_app_not_installed"
         case .ackTimeout: return "ack_timeout"
         case .cancelled: return "cancelled"
         }
@@ -262,6 +283,8 @@ public enum SyncError: Error, LocalizedError, Equatable, Sendable {
         case .insufficientSpace(let needed, let available):
             return EZLF("Недостаточно места: нужно %ld байт, доступно %ld байт.", needed, available)
         case .transport(let message): return EZLF("Ошибка передачи: %@", message)
+        case .watchAppNotInstalled:
+            return EZL("Приложение OpenEZSheet не установлено на Apple Watch. Установите его на часы и повторите синхронизацию.")
         case .ackTimeout: return EZL("Часы не подтвердили установку вовремя.")
         case .cancelled: return EZL("Синхронизация отменена.")
         }

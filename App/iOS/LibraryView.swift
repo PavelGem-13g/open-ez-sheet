@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 import EZSheetCore
 import EZSheetStore
+import FormatKit
 
 struct LibraryView: View {
     @EnvironmentObject private var model: AppModel
@@ -10,6 +11,16 @@ struct LibraryView: View {
     @State private var showAddSubject = false
     @State private var showSettings = false
     @State private var pendingDelete: SubjectSummary?
+
+    private var importContentTypes: [UTType] {
+        var types: [UTType] = [.pdf, .plainText, .rtf, .html]
+        for ext in FormatRegistry.supportedExtensions where !ext.contains(".") {
+            if let type = UTType(filenameExtension: ext) { types.append(type) }
+        }
+        if let zip = UTType(filenameExtension: "zip") { types.append(zip) }
+        var seen = Set<String>()
+        return types.filter { seen.insert($0.identifier).inserted }
+    }
 
     private var filteredSubjects: [SubjectSummary] {
         let query = searchText.trimmed.normalizedForSearch()
@@ -27,12 +38,12 @@ struct LibraryView: View {
                     ContentUnavailableView {
                         Label("Библиотека пуста", systemImage: "books.vertical")
                     } description: {
-                        Text("Импортируйте DOCX с экзаменационными ответами или создайте предмет и вопросы вручную. Всё хранится только на устройстве.")
+                        Text("Импортируйте документ (DOCX, PDF, TXT, Markdown и др.) или создайте предмет и вопросы вручную. Всё хранится только на устройстве.")
                     } actions: {
                         Button {
                             showFileImporter = true
                         } label: {
-                            Label("Импортировать DOCX", systemImage: "doc.badge.plus")
+                            Label("Импортировать документ", systemImage: "doc.badge.plus")
                         }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("library.import")
@@ -98,7 +109,7 @@ struct LibraryView: View {
                     Button {
                         showFileImporter = true
                     } label: {
-                        Label("Импортировать DOCX", systemImage: "doc.badge.plus")
+                        Label("Импортировать документ", systemImage: "doc.badge.plus")
                     }
                     .accessibilityIdentifier("library.import")
                     Button {
@@ -122,7 +133,7 @@ struct LibraryView: View {
             }
             .fileImporter(
                 isPresented: $showFileImporter,
-                allowedContentTypes: [UTType(filenameExtension: "docx") ?? .data],
+                allowedContentTypes: importContentTypes,
                 allowsMultipleSelection: false
             ) { result in
                 switch result {

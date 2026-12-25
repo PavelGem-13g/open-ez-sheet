@@ -10,6 +10,7 @@
 		0B792B49BF5F4CC92E375016 /* WatchReaderContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2DEDDD046B112DBB924D4A9 /* WatchReaderContent.swift */; };
 		1BB91BE0687A7CF5F3B1B395 /* EZSheetCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A5A909CA36006FBE9CC9D15 /* EZSheetCore */; };
 		23B11F5FD648AF639CFC4F15 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DF6DBDF7672D96533EA21E3B /* PrivacyInfo.xcprivacy */; };
+		2BDF2AE75F3D5AD62127D09F /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = CF1FF4FA30711077E358654C /* SyncKit */; };
 		2CD47476653FA70801E6A622 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 4BDA0381387CCAB8EDE7D6CE /* Localizable.strings */; };
 		366467EEEF64607BAF2259C9 /* WatchViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D59EB8A0006CD235C5CF9B /* WatchViews.swift */; };
 		42E45C057A4F0C5CD12D1E01 /* OpenEZSheetUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CDF9B1C58E2DFA8EDAD2A2 /* OpenEZSheetUITests.swift */; };
@@ -32,7 +33,7 @@
 		A972083CB353A4D95CF7A817 /* TopicReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E60BF079BEB682CBAD4AA52 /* TopicReaderView.swift */; };
 		AEC7A2D575A37D6DCEED7E7B /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6EFD086FE6923A38A68858 /* Utilities.swift */; };
 		B92E46E817A9E1D432999D41 /* Editors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08E9FA18EB42E717365F93F8 /* Editors.swift */; };
-		BC1B04BBBF1F3A4B7DCDC442 /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = CF1FF4FA30711077E358654C /* SyncKit */; };
+		BC1B04BBBF1F3A4B7DCDC442 /* FormatKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3B406694C2866463FD841E94 /* FormatKit */; };
 		BE5D4D28260BC4A5254DFEC1 /* SyncKit in Frameworks */ = {isa = PBXBuildFile; productRef = E6BDABE888DF37509295A1B5 /* SyncKit */; };
 		C3C02E3F71A490FA97077D28 /* WatchReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C13ABB9D5FB1B9D402B42713 /* WatchReaderView.swift */; };
 		C582A797895EC1EF92220563 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F85CF048ABE75F42A9014EE /* SettingsView.swift */; };
@@ -132,7 +133,8 @@
 		84F810861D65FFA1B8397116 /* OpenEZSheet.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenEZSheet.entitlements; sourceTree = "<group>"; };
 		8DD89855FEFDAE5809A14ED5 /* OpenEZSheetWatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenEZSheetWatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8E50380972AE62DF2615879D /* SubjectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectView.swift; sourceTree = "<group>"; };
-		8EF8E2EF08EB34764C84EDBC /* OpenEZSheetSnapshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenEZSheetSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8EF8E2EF08EB34764C84EDBC /* OpenEZSheetSnapshotTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OpenEZSheetSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9177DEF5A19E922B022BDC0B /* FormatKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FormatKit; path = Packages/FormatKit; sourceTree = SOURCE_ROOT; };
 		9336AE6729DE31B9D0E2D4E4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		9779F47A3E2C32198A5F84BF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		AB18A82CD181E0D78B5C341D /* WatchBlockViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBlockViews.swift; sourceTree = "<group>"; };
@@ -147,7 +149,7 @@
 		DAEEE10B055B869DFDB8668F /* OpenEZSheetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenEZSheetApp.swift; sourceTree = "<group>"; };
 		DF6DBDF7672D96533EA21E3B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E6FAF8FE1F778CD76A90846B /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
-		EB2CB1AD2FE50F1C01D81193 /* OpenEZSheetUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenEZSheetUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB2CB1AD2FE50F1C01D81193 /* OpenEZSheetUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = OpenEZSheetUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED6C70F87B72BD2C2B4AADB6 /* WatchProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchProgress.swift; sourceTree = "<group>"; };
 		F5EC9E344A08AAECD404B753 /* BlockViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockViews.swift; sourceTree = "<group>"; };
 		FB1E12ADF9E54F4445D7FDB7 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
@@ -172,7 +174,8 @@
 				1BB91BE0687A7CF5F3B1B395 /* EZSheetCore in Frameworks */,
 				734579E66746F9BBB9A7AD36 /* EZSheetStore in Frameworks */,
 				F9BF610F6A348DA4C21966DF /* DocxKit in Frameworks */,
-				BC1B04BBBF1F3A4B7DCDC442 /* SyncKit in Frameworks */,
+				BC1B04BBBF1F3A4B7DCDC442 /* FormatKit in Frameworks */,
+				2BDF2AE75F3D5AD62127D09F /* SyncKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -277,6 +280,7 @@
 				42836F44D361E9D5DCDB135B /* DocxKit */,
 				762DC9B8E4C1FA85F9B12FC5 /* EZSheetCore */,
 				01C67322423F0CBBD8F30BE2 /* EZSheetStore */,
+				9177DEF5A19E922B022BDC0B /* FormatKit */,
 				C717FB47B1FA629F152CDE20 /* SyncKit */,
 			);
 			path = Packages;
@@ -363,6 +367,7 @@
 				5A5A909CA36006FBE9CC9D15 /* EZSheetCore */,
 				651579BA2B538CB183E0C86E /* EZSheetStore */,
 				0B423AE2DBB03E8BCEB49929 /* DocxKit */,
+				3B406694C2866463FD841E94 /* FormatKit */,
 				CF1FF4FA30711077E358654C /* SyncKit */,
 			);
 			productName = OpenEZSheet;
@@ -477,16 +482,19 @@
 						ProvisioningStyle = Automatic;
 					};
 					7AFF45F3D44A556F10DD9F1D = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 						TestTargetID = D7C7F42072FB81D5EE471FE6;
 					};
 					8FC260F844E1263642BA35C3 = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					D7C7F42072FB81D5EE471FE6 = {
 						ProvisioningStyle = Automatic;
 					};
 					F2FAD100871A53DCF9C674FA = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 						TestTargetID = 6AF52E883C1BE79D7DCA5C66;
 					};
@@ -509,6 +517,7 @@
 				0F10ACBE4B4BB1DD71BA8E8E /* XCLocalSwiftPackageReference "Packages/DocxKit" */,
 				5B4BB134D932E291DF8F636E /* XCLocalSwiftPackageReference "Packages/EZSheetCore" */,
 				427C024106943FA2860EC13C /* XCLocalSwiftPackageReference "Packages/EZSheetStore" */,
+				728FC749833C27EF3F51BDE4 /* XCLocalSwiftPackageReference "Packages/FormatKit" */,
 				670292121F2CEF871D30DC4C /* XCLocalSwiftPackageReference "Packages/SyncKit" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -783,7 +792,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = GB4ZWPWS88;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -863,7 +871,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = GB4ZWPWS88;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -973,7 +980,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = GB4ZWPWS88;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -991,7 +997,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = GB4ZWPWS88;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1010,7 +1015,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = GB4ZWPWS88;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1029,7 +1033,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = GB4ZWPWS88;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1128,6 +1131,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/SyncKit;
 		};
+		728FC749833C27EF3F51BDE4 /* XCLocalSwiftPackageReference "Packages/FormatKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FormatKit;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1138,6 +1145,10 @@
 		206DF4529B4EF1B7D4D2DAA2 /* EZSheetStore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = EZSheetStore;
+		};
+		3B406694C2866463FD841E94 /* FormatKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FormatKit;
 		};
 		5A5A909CA36006FBE9CC9D15 /* EZSheetCore */ = {
 			isa = XCSwiftPackageProductDependency;

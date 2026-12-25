@@ -4,6 +4,7 @@ import EZSheetStore
 
 struct ImportFlowView: View {
     @EnvironmentObject private var model: AppModel
+    @State private var pdfPassword = ""
 
     var body: some View {
         NavigationStack {
@@ -21,7 +22,7 @@ struct ImportFlowView: View {
                     errorView(error)
                 }
             }
-            .navigationTitle("Импорт DOCX")
+            .navigationTitle("Импорт документа")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -74,6 +75,19 @@ struct ImportFlowView: View {
                         if let subtitle = doc.subtitle, !subtitle.isEmpty {
                             Text(subtitle)
                                 .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        if let descriptor = preview.descriptor {
+                            HStack(spacing: 6) {
+                                Text(descriptor.displayName)
+                                    .font(.caption.weight(.semibold))
+                                Text("·")
+                                Text(EZL(descriptor.supportLevel.title))
+                                    .font(.caption)
+                            }
+                            .foregroundStyle(.secondary)
+                            Text(EZL(descriptor.limitations))
+                                .font(.caption2)
                                 .foregroundStyle(.secondary)
                         }
                         Text(Formatting.statsLine(result.stats))
@@ -284,11 +298,31 @@ struct ImportFlowView: View {
             Text(info.message)
                 .font(.body)
                 .multilineTextAlignment(.center)
+            if info.code == "pdf_password_required" || info.code == "pdf_wrong_password" {
+                SecureField("Пароль PDF", text: $pdfPassword)
+                    .textFieldStyle(.roundedBorder)
+                    .textContentType(.password)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 280)
+                    .accessibilityIdentifier("import.pdfPassword")
+                Button("Открыть PDF") {
+                    let password = pdfPassword
+                    pdfPassword = ""
+                    model.retryPDFImport(password: password)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(pdfPassword.isEmpty)
+                .accessibilityIdentifier("import.pdfUnlock")
+            } else if info.code == "pdf_permissions_restricted" {
+                Button("Продолжить импорт") { model.confirmRestrictedPDFImport() }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("import.pdfConfirmPermissions")
+            }
             Text("Библиотека не изменена.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack {
-                if !info.cancelled {
+                if !info.cancelled && info.code != "pdf_password_required" && info.code != "pdf_wrong_password" && info.code != "pdf_permissions_restricted" {
                     Button("Повторить") { model.retryLastImport() }
                         .buttonStyle(.bordered)
                 }

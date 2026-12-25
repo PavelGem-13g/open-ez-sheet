@@ -20,9 +20,9 @@ public enum AckDictionary {
     public static func decode(_ dict: [String: Any]) -> WatchAck? {
         if let type = dict["type"] as? String, type != "ezsheet.ack" { return nil }
         guard let subjectId = dict["subjectId"] as? String,
-              let revision = dict["revision"] as? Int,
+              let revision = intValue(dict["revision"]),
               let contentHash = dict["contentHash"] as? String,
-              let installed = dict["installed"] as? Bool else {
+              let installed = boolValue(dict["installed"]) else {
             return nil
         }
         return WatchAck(
@@ -30,10 +30,57 @@ public enum AckDictionary {
             revision: revision,
             contentHash: contentHash,
             installed: installed,
-            watchRevision: dict["watchRevision"] as? Int,
+            watchRevision: intValue(dict["watchRevision"]),
             errorCode: dict["errorCode"] as? String,
             message: dict["message"] as? String
         )
+    }
+
+    private static func intValue(_ raw: Any?) -> Int? {
+        if let value = raw as? Int { return value }
+        if let number = raw as? NSNumber { return number.intValue }
+        return nil
+    }
+
+    private static func boolValue(_ raw: Any?) -> Bool? {
+        if let value = raw as? Bool { return value }
+        if let number = raw as? NSNumber { return number.boolValue }
+        return nil
+    }
+
+    /// Builds an acknowledgement keyed by the transfer metadata even when the bundle cannot be opened.
+    public static func errorAck(error: Error, metadata: [String: Any]) -> WatchAck {
+        let subjectId = metadata["subjectId"] as? String ?? ""
+        let contentHash = metadata["contentHash"] as? String ?? ""
+        let revision = (metadata["revision"] as? Int)
+            ?? (metadata["revision"] as? NSNumber)?.intValue
+            ?? 0
+        let code = (error as? SyncError)?.code ?? "invalid_bundle"
+        return WatchAck(
+            subjectId: subjectId,
+            revision: revision,
+            contentHash: contentHash,
+            installed: false,
+            errorCode: code,
+            message: error.localizedDescription
+        )
+    }
+
+    /// Fills acknowledgement identifiers from file-transfer metadata when the bundle could not
+    /// be parsed (for example a corrupt ZIP has no readable manifest).
+    public static func fillMissingMetadata(_ ack: WatchAck, metadata: [String: Any]) -> WatchAck {
+        guard ack.subjectId.isEmpty || ack.revision == 0 || ack.contentHash.isEmpty,
+              let subjectId = metadata["subjectId"] as? String,
+              let contentHash = metadata["contentHash"] as? String,
+              !subjectId.isEmpty, !contentHash.isEmpty,
+              let revision = intValue(metadata["revision"]), revision > 0 else {
+            return ack
+        }
+        var filled = ack
+        if filled.subjectId.isEmpty { filled.subjectId = subjectId }
+        if filled.revision == 0 { filled.revision = revision }
+        if filled.contentHash.isEmpty { filled.contentHash = contentHash }
+        return filled
     }
 }
 
@@ -44,15 +91,14 @@ import WatchConnectivity
 public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDelegate, @unchecked Sendable {
     private let session: WCSession?
     private let lock = NSLock()
-    private var isActivated = false
     private var activationWaiters: [CheckedContinuation<Void, Error>] = []
-    private var pendingAcks: [String: CheckedContinuation<WatchAck, Error>] = [:]
+    private var pendingAcks: [String: [CheckedContinuation<WatchAck, Error>]] = [:]
     private var pendingTimeouts: [String: Task<Void, Never>] = [:]
     private let ackTimeoutNanoseconds: UInt64
     /// Called when WatchConnectivity reports that a paired watch became available.
     public var onWatchAvailabilityChanged: (@Sendable () -> Void)?
 
-    public init(ackTimeoutNanoseconds: UInt64 = 20_000_000_000) {
+    public init(ackTimeoutNanoseconds: UInt64 = 30_000_000_000) {
         self.ackTimeoutNanoseconds = ackTimeoutNanoseconds
         self.session = WCSession.isSupported() ? WCSession.default : nil
         super.init()
@@ -62,9 +108,9 @@ public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDe
         }
     }
 
-    /// True when a paired watch with the companion app installed can receive bundles.
+    /// True when an activated paired watch with the companion app installed can receive bundles.
     public var canAutoSync: Bool {
-        guard let session else { return false }
+        guard let session, session.activationState == .activated else { return false }
         return session.isPaired && session.isWatchAppInstalled
     }
 
@@ -79,12 +125,16 @@ public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDe
         if session.activationState == .activated { return }
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             lock.lock()
-            if isActivated {
+            if session.activationState == .activated {
                 lock.unlock()
                 continuation.resume()
-            } else {
-                activationWaiters.append(continuation)
-                lock.unlock()
+                return
+            }
+            activationWaiters.append(continuation)
+            lock.unlock()
+            // If a previous activation attempt failed, retry instead of waiting forever.
+            if session.activationState == .notActivated {
+                session.activate()
             }
         }
     }
@@ -95,8 +145,17 @@ public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDe
         do {
             try session.updateApplicationContext(context)
         } catch {
-            throw SyncError.transport(error.localizedDescription)
+            throw Self.mapWatchConnectivityError(error)
         }
+    }
+
+    private static func mapWatchConnectivityError(_ error: Error) -> SyncError {
+        let nsError = error as NSError
+        return SyncError.fromWatchConnectivity(
+            domain: nsError.domain,
+            code: nsError.code,
+            message: error.localizedDescription
+        )
     }
 
     public func transfer(_ bundle: OutboundBundle) async throws -> WatchAck {
@@ -106,16 +165,20 @@ public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDe
         guard session.isPaired else {
             throw SyncError.transport("Apple Watch не сопряжены с iPhone")
         }
+        guard session.isWatchAppInstalled else {
+            throw SyncError.watchAppNotInstalled
+        }
         let key = Self.key(subjectId: bundle.subjectId, revision: bundle.revision, contentHash: bundle.contentHash)
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<WatchAck, Error>) in
                 lock.lock()
                 if pendingAcks[key] != nil {
+                    // Coalesce concurrent requests for the same revision instead of dropping one.
+                    pendingAcks[key]?.append(continuation)
                     lock.unlock()
-                    continuation.resume(throwing: SyncError.transport("Передача этой ревизии уже выполняется"))
                     return
                 }
-                pendingAcks[key] = continuation
+                pendingAcks[key] = [continuation]
                 let timeout = Task { [weak self] in
                     guard let self else { return }
                     try? await Task.sleep(nanoseconds: self.ackTimeoutNanoseconds)
@@ -140,14 +203,16 @@ public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDe
 
     private func finishPending(key: String, result: Result<WatchAck, Error>) {
         lock.lock()
-        let continuation = pendingAcks.removeValue(forKey: key)
+        let continuations = pendingAcks.removeValue(forKey: key) ?? []
         let timeout = pendingTimeouts.removeValue(forKey: key)
         lock.unlock()
         timeout?.cancel()
-        guard let continuation else { return }
-        switch result {
-        case .success(let ack): continuation.resume(returning: ack)
-        case .failure(let error): continuation.resume(throwing: error)
+        guard !continuations.isEmpty else { return }
+        for continuation in continuations {
+            switch result {
+            case .success(let ack): continuation.resume(returning: ack)
+            case .failure(let error): continuation.resume(throwing: error)
+            }
         }
     }
 
@@ -161,9 +226,6 @@ public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDe
         lock.lock()
         let waiters = activationWaiters
         activationWaiters.removeAll()
-        if activationState == .activated && error == nil {
-            isActivated = true
-        }
         lock.unlock()
         for waiter in waiters {
             if activationState == .activated && error == nil {
@@ -206,10 +268,10 @@ public final class PhoneWatchSyncTransport: NSObject, SyncTransport, WCSessionDe
         guard let error else { return }
         let metadata = fileTransfer.file.metadata ?? [:]
         guard let subjectId = metadata["subjectId"] as? String,
-              let revision = metadata["revision"] as? Int,
-              let contentHash = metadata["contentHash"] as? String else { return }
+              let contentHash = metadata["contentHash"] as? String,
+              let revision = (metadata["revision"] as? Int) ?? (metadata["revision"] as? NSNumber)?.intValue else { return }
         let key = Self.key(subjectId: subjectId, revision: revision, contentHash: contentHash)
-        finishPending(key: key, result: .failure(SyncError.transport(error.localizedDescription)))
+        finishPending(key: key, result: .failure(Self.mapWatchConnectivityError(error)))
     }
 }
 #endif
@@ -220,15 +282,14 @@ import WatchConnectivity
 /// Watch side of WatchConnectivity: copies incoming bundle files and sends acknowledgements.
 public final class WatchConnectivityBridge: NSObject, WCSessionDelegate, @unchecked Sendable {
     private let session: WCSession?
-    private let onBundle: @Sendable (URL) async -> WatchAck
+    private let onBundle: @Sendable (URL) -> WatchAck
     private let onContext: (@Sendable ([String: String]) -> Void)?
     private let lock = NSLock()
     private var pendingAcks: [[String: Any]] = []
-    private var activated = false
 
     public init(
         onContext: (@Sendable ([String: String]) -> Void)? = nil,
-        onBundle: @escaping @Sendable (URL) async -> WatchAck
+        onBundle: @escaping @Sendable (URL) -> WatchAck
     ) {
         self.onContext = onContext
         self.onBundle = onBundle
@@ -241,11 +302,14 @@ public final class WatchConnectivityBridge: NSObject, WCSessionDelegate, @unchec
     }
 
     public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
-        lock.lock()
-        activated = activationState == .activated && error == nil
-        let queued = pendingAcks
-        pendingAcks.removeAll()
-        lock.unlock()
+        let activated = activationState == .activated && error == nil
+        var queued: [[String: Any]] = []
+        if activated {
+            lock.lock()
+            queued = pendingAcks
+            pendingAcks.removeAll()
+            lock.unlock()
+        }
         for dict in queued { deliver(dict) }
         if activated {
             let context = Self.stringContext(session.applicationContext)
@@ -277,17 +341,20 @@ public final class WatchConnectivityBridge: NSObject, WCSessionDelegate, @unchec
         let tempDir = FileManager.default.temporaryDirectory.appendingPathComponent("ezsheet-incoming", isDirectory: true)
         try? FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
         let copyURL = tempDir.appendingPathComponent("bundle-\(UUID().uuidString.lowercased()).zip")
+        let metadata = file.metadata ?? [:]
         do {
             try FileManager.default.copyItem(at: file.fileURL, to: copyURL)
         } catch {
+            let error = SyncError.invalidBundle("не удалось скопировать входящий бандл")
+            sendAck(AckDictionary.errorAck(error: error, metadata: metadata))
             return
         }
-        Task { [weak self] in
-            guard let self else { return }
-            let ack = await self.onBundle(copyURL)
-            try? FileManager.default.removeItem(at: copyURL)
-            self.sendAck(ack)
-        }
+        // Process synchronously while the background delegate callback is still alive.
+        // If the watch app is woken in the background, deferring this to an unstructured
+        // Task can be suspended before the acknowledgement is queued.
+        let ack = AckDictionary.fillMissingMetadata(onBundle(copyURL), metadata: metadata)
+        try? FileManager.default.removeItem(at: copyURL)
+        sendAck(ack)
     }
 
     public func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
@@ -299,7 +366,7 @@ public final class WatchConnectivityBridge: NSObject, WCSessionDelegate, @unchec
     private func sendAck(_ ack: WatchAck) {
         let dict = AckDictionary.encode(ack)
         lock.lock()
-        let canSend = activated && session?.activationState == .activated
+        let canSend = session?.activationState == .activated
         if !canSend { pendingAcks.append(dict) }
         lock.unlock()
         guard canSend else { return }
@@ -307,13 +374,12 @@ public final class WatchConnectivityBridge: NSObject, WCSessionDelegate, @unchec
     }
 
     private func deliver(_ dict: [String: Any]) {
-        guard let session else { return }
+        guard let session, session.activationState == .activated else { return }
+        // Queue the acknowledgement durably first. transferUserInfo is persisted by the
+        // system even if the watch app is suspended or terminated right after the callback.
+        session.transferUserInfo(dict)
         if session.isReachable {
-            session.sendMessage(dict, replyHandler: nil) { _ in
-                session.transferUserInfo(dict)
-            }
-        } else {
-            session.transferUserInfo(dict)
+            session.sendMessage(dict, replyHandler: nil, errorHandler: nil)
         }
     }
 }
